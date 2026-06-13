@@ -1,0 +1,374 @@
+:root {
+  --bg: #101820;
+  --panel: #1f2833;
+  --panel2: #2a4d69;
+  --accent: #66fcf1;
+  --accent2: #45a29e;
+  --text: #e7f6f2;
+  --danger: #ff4b5c;
+  --warning: #f4d35e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: radial-gradient(circle at top, #1f4068 0%, #101820 100%);
+  color: var(--text);
+}
+
+.app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 3rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.top-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.status {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(102, 252, 241, 0.18);
+  padding: 14px 16px;
+  border-radius: 16px;
+  font-weight: 600;
+}
+
+.game-screen {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+}
+
+.orders-panel, .recipe-panel {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(102, 252, 241, 0.18);
+  border-radius: 24px;
+  padding: 18px;
+}
+
+.orders-panel h2, .recipe-panel h2 {
+  margin-top: 0;
+}
+
+.orders {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 580px;
+  overflow-y: auto;
+}
+
+.order-card {
+  background: #16222a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 14px;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.order-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.order-card.active {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(102, 252, 241, 0.08);
+}
+
+.order-card h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.order-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.order-icon {
+  width: 36px;
+  height: 36px;
+}
+
+.order-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.order-time {
+  width: 100%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.order-time-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #66fcf1 0%, #45a29e 100%);
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+.order-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.order-item {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 6px 10px;
+  font-size: 0.92rem;
+}
+
+.kitchen-panel {
+  display: grid;
+  gap: 20px;
+}
+
+.stage {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(102, 252, 241, 0.18);
+  border-radius: 24px;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.station {
+  background: var(--panel);
+  border: 2px solid rgba(102, 252, 241, 0.12);
+  border-radius: 18px;
+  padding: 20px;
+  text-align: center;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.station img {
+  width: 46px;
+  height: 46px;
+}
+
+.station span {
+  font-size: 0.98rem;
+}
+
+.station:hover {
+  transform: translateY(-2px);
+  background: rgba(102, 252, 241, 0.12);
+}
+
+.station:active {
+  transform: translateY(0);
+}
+
+.station.selected {
+  border-color: #ffd369;
+}
+
+.recipe-panel {
+  display: grid;
+  gap: 18px;
+}
+
+.recipe-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  color: rgba(231, 246, 242, 0.7);
+}
+
+.recipe-score {
+  color: #f4d35e;
+  font-weight: 700;
+}
+
+.recipe {
+  min-height: 150px;
+  background: #16222a;
+  border-radius: 18px;
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.recipe-item {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 10px 14px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.recipe-item span {
+  font-size: 0.95rem;
+}
+
+.ingredient-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.plate-display {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  gap: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  min-height: 90px;
+  align-items: center;
+}
+
+.plate-slot {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 14px;
+  display: grid;
+  place-items: center;
+}
+
+.plate-slot.empty {
+  color: rgba(231, 246, 242, 0.5);
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 14px 18px;
+  background: rgba(102, 252, 241, 0.12);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button.primary {
+  background: linear-gradient(135deg, #66fcf1 0%, #45a29e 100%);
+  color: #0b1218;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  display: grid;
+  place-items: center;
+  z-index: 10;
+}
+
+.popup {
+  background: #121a23;
+  border: 1px solid rgba(102, 252, 241, 0.18);
+  border-radius: 28px;
+  padding: 32px;
+  width: min(420px, 90vw);
+  text-align: center;
+}
+
+.popup h2 {
+  margin-top: 0;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .game-screen {
+    grid-template-columns: 1fr;
+  }
+  .stage {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  display: grid;
+  place-items: center;
+  z-index: 10;
+}
+
+.popup {
+  background: #121a23;
+  border: 1px solid rgba(102, 252, 241, 0.18);
+  border-radius: 28px;
+  padding: 32px;
+  width: min(420px, 90vw);
+  text-align: center;
+}
+
+.popup h2 {
+  margin-top: 0;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .game-screen {
+    grid-template-columns: 1fr;
+  }
+  .stage {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

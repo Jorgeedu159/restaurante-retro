@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurante Retro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Restaurante Retro</h1>
+      <div class="top-bar">
+        <div class="status">Pontuação: <span id="score">0</span></div>
+        <div class="status">Clientes: <span id="lives">5</span></div>
+        <div class="status">Tempo: <span id="time">60</span>s</div>
+      </div>
+    </header>
+
+    <section class="game-screen">
+      <aside class="orders-panel">
+        <h2>Pedidos</h2>
+        <div id="orders" class="orders"></div>
+      </aside>
+
+      <main class="kitchen-panel">
+        <div class="stage">
+          <div class="station" data-action="bread">
+            <img src="assets/bread.svg" alt="Pão" />
+            <span>Pão</span>
+          </div>
+          <div class="station" data-action="lettuce">
+            <img src="assets/lettuce.svg" alt="Alface" />
+            <span>Alface</span>
+          </div>
+          <div class="station" data-action="tomato">
+            <img src="assets/tomato.svg" alt="Tomate" />
+            <span>Tomate</span>
+          </div>
+          <div class="station" data-action="cheese">
+            <img src="assets/cheese.svg" alt="Queijo" />
+            <span>Queijo</span>
+          </div>
+          <div class="station" data-action="cook">
+            <img src="assets/cook.svg" alt="Cozinhar" />
+            <span>Cozinhar</span>
+          </div>
+        </div>
+
+        <div class="recipe-panel">
+          <div class="recipe-header">
+            <div>
+              <h2>Prato em preparação</h2>
+              <p class="subtitle">Selecione um pedido e monte o prato na ordem certa.</p>
+            </div>
+            <div class="recipe-score">Melhor com foco e rapidez!</div>
+          </div>
+
+          <div id="currentRecipe" class="recipe"></div>
+          <div id="plateDisplay" class="plate-display"></div>
+          <div class="actions">
+            <button id="btnUndo">Desfazer</button>
+            <button id="btnClear">Limpar</button>
+            <button id="btnServe" class="primary" disabled>Servir</button>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <div id="overlay" class="overlay hidden">
+      <div class="popup">
+        <h2 id="popupTitle">Restaurante Retro</h2>
+        <p id="popupMessage">Prepare pratos e sirva os clientes antes do tempo acabar!</p>
+        <button id="startButton" class="primary">Começar</button>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
